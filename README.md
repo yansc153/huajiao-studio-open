@@ -14,22 +14,100 @@
 
 <br/>
 
-<img src="./assets/demos/hero_showcase.gif" alt="Huajiao Studio 3D Motion Showcase" width="100%" />
+<img src="./assets/demos/hero_showcase.gif" alt="Huajiao Studio v0.3 Showcase: 8 Transitions, 1 Photo to 5 Covers, Self-Authored 2.5D" width="100%" />
 
-<sub>▲ 全部为仓库内 **100% 原创参数化代码** 实时渲染的 3:4 真实成片动效（基于 MIT 协议 Three.js 原生几何体搭出，零外部 `.glb` 模型，零第三方组件库）</sub>
+<sub>▲ 全新 v0.3 演示主视觉：左为 `transitions.py` 真实逐帧渲染的实心快切转场 · 中为 1 张照驱动 5 套基础封面形态 · 右为自研 2.5D 引擎实时渲染（零旧片截图 · 零真人隐私 · 零第三方组件库）</sub>
 
 </div>
 
 ---
 
-## v0.2 核心亮点：不是几个 Prompt，而是整套可安装剪辑流程
+## 核心亮点：不是几个 Prompt，而是整套可安装剪辑流程
 
 - **真正即安即装的 Skill**：自带 `SKILL.md` + `core/run.py` + `core/doctor.py`，开箱包含完整 **M01–M10** 管线与通用 OpenAI 兼容接口（`.env` 一行换模型）。
-- **100% 自研剪辑与转场引擎**（`core/modules/m08_compose/transitions.py`）：内置 **8 套 4–6 帧实心快切转场**（斜刃擦除、整页横推、共享世界摇镜、百叶压缩、急推硬切、3D 掀页等），严格 `alpha_dissolve_count == 0` 零鬼影叠化。
-- **100% 自研 MG 与 3D 小玩具**：
-  - 全部 2.5D 版式（纯手写 HTML/CSS/JS）与 3D 玩具模具（纯参数化 Three.js 几何体）均为原创实现，**彻底剔除第三方组件库**，版权干净清晰。
-  - **开源版精选内置**：**4 套 2.5D 版式** + **2 套 3D 玩具模具** + **5 套基础封面形态**（动态加载，支持热挂载 Pro 扩展包）。
-- **标准化身份入口**：最少只需 **1 张正脸照**（`creator_profile/anchor_front.jpg`），有条件再放 3–18 张表情母版，即可把封面和整套视觉换成「你自己的样子」。
+- **100% 自研剪辑与转场引擎**（`core/modules/m08_compose/transitions.py`）：内置 **8 套 4–6 帧实心快切转场**（斜刃擦除、整页横推、共享世界摇镜、百叶压缩、急推硬切、3D 透视掀页等），严格 `alpha_dissolve_count == 0` 零鬼影叠化。
+- **标准化 1 张照封面入口**（`core/modules/m10_cover/`）：最少只需 **1 张正脸照**（`creator_profile/anchor_front.jpg`），即可自动驱动基础 5 套封面形态（热挂载 `templates/pro/` 可解锁全量 53 套）。
+- **100% 自研 MG 与参数化 3D 小玩具**：全部 2.5D 版式（纯手写 HTML/CSS/JS）与 3D 玩具模具（基于 MIT `three.min.js` 原生几何体代码搭出，**零外部 `.glb/.obj/.fbx` 模型**）均为原创实现，彻底剔除第三方组件库。
+
+---
+
+## 1. 8 套 4–6 帧实心快切转场（`transitions.py` 真实渲染）
+
+> 下方 4×2 矩阵逐帧调用仓库内 `core/modules/m08_compose/transitions.py` 的全部 8 套引擎（2× 慢放展示刀锋、透视掀页与景深退让细节，成片按 30fps 原速 133–200ms 执行，`alpha_dissolve_count == 0`）。
+
+<p align="center">
+  <img src="./assets/demos/transitions_8pack.gif" alt="8 Solid-Cut Transition Engines" width="100%" />
+</p>
+
+---
+
+## 2. 1 张正脸照 → 5 套基础封面形态（`templates/free/cover_forms_5.json`）
+
+> 最少仅需提供 **1 张后置平光正脸照**（可选再加 3–18 张表情母版）。下图为原创几何人像占位演示，无任何个人真实照片；开源版内置 5 套跨槽位形态，解压 Pro 包进 `templates/pro/` 即自动热加载全量 53 套。
+
+<p align="center">
+  <img src="./assets/demos/cover_workflow_demo.gif" alt="1 Photo to 5 Free Cover Forms Workflow" width="100%" />
+</p>
+
+---
+
+## 3. 开源内置 2.5D 版式（4 套自研引擎实时渲染）
+
+> 全部采用仓库 `core/modules/m07_mg/web_2d/` 原创引擎 + 通用示例文案全新渲染（3:4 竖版，无旧片文案）。
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./assets/demos/layout_l01_hero.gif" alt="ED_L01 DepthHero" width="100%" />
+      <br/><b>ED_L01 · 景深开场</b>
+      <br/><sub>标题钩子与刷痕落位</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/demos/layout_l05_clash.gif" alt="ED_L05 DiagonalClash" width="100%" />
+      <br/><b>ED_L05 · 斜切对决</b>
+      <br/><sub>新旧方案前后反差</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/demos/layout_l08_ticket.gif" alt="ED_L08 TicketTheater" width="100%" />
+      <br/><b>ED_L08 · 票据剧场</b>
+      <br/><sub>三步清单与避坑卡</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/demos/layout_l13_uifocus.gif" alt="ED_L13 UIFocus" width="100%" />
+      <br/><b>ED_L13 · 实操聚光</b>
+      <br/><sub>配置与参数逐行高亮</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 4. 精选 3D 小玩具模具（2 套纯代码参数化几何体）
+
+> 基于 MIT 协议 `three.min.js` 原生盒子/圆柱/弹簧物理代码构建，零外部 3D 模型文件。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./assets/demos/toy_pipeline_3d.gif" alt="ED_3D PipelineTrack" width="76%" />
+      <br/><b>ED_3D_PipelineTrack · 模块化流水线轨道</b>
+      <br/><sub>多步自动化流转与步骤牌弹起</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./assets/demos/toy_flipbox_3d.gif" alt="ED_3D FlipBox" width="76%" />
+      <br/><b>ED_3D_FlipBox · 翻转拆解玩具盒</b>
+      <br/><sub>开盖弹出核心卖点与机制卡片</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>🎬 18 秒纯自研合辑演示视频（<code>demo_reel_3x4.mp4</code>，708 KB）</b></summary>
+<br/>
+
+已用 `transitions.py` 实心快切将上述全部全新通用 2.5D、3D 与 5 套封面收尾卡串成 3:4 竖版成片：[`./assets/demos/demo_reel_3x4.mp4`](./assets/demos/demo_reel_3x4.mp4)（可在 GitHub 网页编辑 README 时直接拖入变身原生 `<video>` 播放器）。
+
+</details>
 
 ---
 
@@ -48,7 +126,7 @@ huajiao-studio-open/
 │   ├── contracts/                    #   13 个结构契约 JSON Schema
 │   ├── shared/                       #   通用 LLM 客户端 / 模板注册表 / 几何安全区 / 质检阈值
 │   └── modules/
-│       ├── m01_topic .. m05_cut/     #   选题、B站/素材理解、写稿核查、事实锁死、零漂移粗剪
+│       ├── m01_topic .. m05_cut/     #   选题、素材理解、写稿核查、事实锁死、零漂移粗剪
 │       ├── m06_plan/                 #   两段式金字塔导演（Pass1 + Pass2 + Round2 定向重写）
 │       ├── m07_mg/                   #   渲染引擎 + 4 套自研 2.5D + 2 套自研 3D 小玩具
 │       ├── m08_compose/              #   8 套 4–6f 转场引擎 + 人脸避让 PiP + 字幕 + 双画幅合成
@@ -57,7 +135,7 @@ huajiao-studio-open/
 ├── templates/
 │   ├── free/cover_forms_5.json       # 开源精选 5 套基础封面形态
 │   └── pro/                          # ¥39.99 商业扩展包挂载目录（解压即解锁全量）
-└── assets/demos/                     # 100% 自研脱敏动效 GIF 与 14s 演示视频
+└── assets/demos/                     # 全新 v0.3 通用脱敏动效 GIF 与演示视频
 ```
 
 ---
@@ -75,57 +153,6 @@ flowchart LR
     M8 --> M9["M09<br/>26 道硬闸质检<br/>contact_sheet"]
     M9 --> M10["M10<br/>封面生成<br/>5 免费 / 53 Pro"]
 ```
-
----
-
-## 自研动效与转场演示（零第三方模型/组件）
-
-> 下方全部 6 支 GIF 均截取自真实渲染的 **3:4 竖版成片**（100% 自研代码渲染，已调至 GitHub 秒开体积）。
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="./assets/demos/01_pipeline_track_3d.gif" alt="3D PipelineTrack" width="100%" />
-      <br/><b>【开源内置 · 3D】流水线轨道</b>
-      <br/><sub>多步流程与自动化拆解</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="./assets/demos/02_ui_focus_2d.gif" alt="2D UIFocus" width="100%" />
-      <br/><b>【开源内置 · 2.5D】实操焦点聚光</b>
-      <br/><sub>提示词 / 界面参数逐行高亮</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="./assets/demos/03_flip_box_3d.gif" alt="3D FlipBox" width="100%" />
-      <br/><b>【开源内置 · 3D】翻转对比盒</b>
-      <br/><sub>误区 vs 正解机制拆解</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="./assets/demos/04_ticket_theater_2d.gif" alt="2D TicketTheater" width="100%" />
-      <br/><b>【开源内置 · 2.5D】复古票据剧场</b>
-      <br/><sub>步骤清单与避坑卡</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="./assets/demos/06_diagonal_clash_2d.gif" alt="2D DiagonalClash" width="100%" />
-      <br/><b>【开源内置 · 2.5D】斜切撞色对决</b>
-      <br/><sub>新旧方案前后反差</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="./assets/demos/05_giant_stat_2d.gif" alt="2D GiantStat" width="100%" />
-      <br/><b>【Pro 扩展 preview · 2.5D】数字雕塑</b>
-      <br/><sub>硬核数据与朱红印章落定</sub>
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary><b>🎬 14 秒纯自研合辑演示视频（<code>demo_reel_3x4.mp4</code>，795 KB）</b></summary>
-<br/>
-
-文件位置：[`./assets/demos/demo_reel_3x4.mp4`](./assets/demos/demo_reel_3x4.mp4)（推送后可拖入 GitHub README 网页编辑器直接变身原生 `<video>` 播放器）。
-
-</details>
 
 ---
 
