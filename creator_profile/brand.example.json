@@ -1,0 +1,19 @@
+{
+  "creator_name": "Your Name",
+  "handle": "@your_handle",
+  "palette": {
+    "blue": "#2B4D8A",
+    "paper": "#DDD4C0",
+    "dark": "#222220",
+    "coral": "#CF623B",
+    "amber": "#E5B633",
+    "ink": "#1B1A18"
+  },
+  "cover_headline": {
+    "min_chars": 2,
+    "max_chars": 6,
+    "top_width_ratio": 0.9
+  },
+  "aspect_outputs": ["3x4", "9x16"],
+  "banned_words": ["干货直出", "底层逻辑", "赋能", "方法论"]
+}

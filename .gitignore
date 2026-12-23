@@ -1,0 +1,26 @@
+# Private creator identity & photos (NEVER commit)
+creator_profile/anchor_front.*
+creator_profile/expressions/*.jpg
+creator_profile/expressions/*.jpeg
+creator_profile/expressions/*.png
+creator_profile/expressions/*.webp
+creator_profile/brand.json
+creator_profile/voice_profile.md
+
+# Paid expansion pack (NEVER commit to public fork)
+templates/pro/*
+!templates/pro/README.md
+
+# Local runtime & secrets
+.env
+.env.*
+*.local
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.cache/
+episodes/
+output/
+*.mp4
+!assets/demos/*.mp4

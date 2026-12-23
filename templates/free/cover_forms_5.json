@@ -1,0 +1,70 @@
+{
+  "schema": "cover_forms_pack.v1",
+  "tier": "free",
+  "count": 5,
+  "full_vault_count": 53,
+  "pro_price_cny": 39.99,
+  "note": "开源基础包精选 5 套跨槽位封面形态（大头比例反转 / 俯拍视角 / 撕纸朋克 / 红蓝对决 / 透明白板），可直接配合 creator_profile/ 生成 3:4 封面。",
+  "forms": [
+    {
+      "form_id": "#02",
+      "slug": "cov_02_directflash_bighead_torn",
+      "group": "I",
+      "lane": "proportion_bighead",
+      "name_zh": "直闪大头撕纸反转",
+      "best_for": "情绪冲击 / 颠覆常识 / 避坑钩子",
+      "proportion": "big_head",
+      "flavor": "torn_paper_punk",
+      "scene": "Direct-flash torn-paper editorial collage chaos bursting behind ripped masking-tape badges and {topic} gear.",
+      "pose": "leaps mid-frame gripping his oversized head in wide-eyed shock"
+    },
+    {
+      "form_id": "#08",
+      "slug": "cov_08_overhead_88deg_storm",
+      "group": "II",
+      "lane": "angle_tactile",
+      "name_zh": "88° 顶视蓝图风暴",
+      "best_for": "方法拆解 / 清单盘点 / 桌面实操",
+      "proportion": "normal",
+      "flavor": "bold_editorial_set",
+      "scene": "88-degree top-down ceiling perspective looking straight into a swirling desk storm of blueprints and {topic} parts.",
+      "pose": "lies back staring straight up into the overhead camera holding a hero module"
+    },
+    {
+      "form_id": "#18",
+      "slug": "cov_18_torn_paper_punk_tape",
+      "group": "IV",
+      "lane": "angle_tactile",
+      "name_zh": "牛皮纸胶带拼贴",
+      "best_for": "对比复盘 / 笔记干货 / 观点反差",
+      "proportion": "big_head",
+      "flavor": "torn_paper_punk",
+      "scene": "Layered ripped kraft and charcoal paper collage with bright yellow masking-tape badges and hand-drawn chalk arrows around {topic}.",
+      "pose": "reacts with wide-eyed disbelief pinning contrasting notes onto the paper"
+    },
+    {
+      "form_id": "#23",
+      "slug": "cov_23_brutal_split_vs",
+      "group": "V",
+      "lane": "surreal_clash",
+      "name_zh": "硬核红蓝左右对决",
+      "best_for": "新旧对比 / 踩坑 vs 正解 / A/B 实测",
+      "proportion": "normal",
+      "flavor": "dual_clone_clash",
+      "scene": "Razor-sharp vertical split frame contrasting a smoking red error disaster zone on the left against clean blue {topic} precision on the right.",
+      "pose": "straddles the high-contrast center seam glancing sharply right"
+    },
+    {
+      "form_id": "#30",
+      "slug": "cov_30_glass_whiteboard_neon",
+      "group": "V",
+      "lane": "angle_tactile",
+      "name_zh": "透明白板手绘拆解",
+      "best_for": "流程教学 / 原理科普 / 步骤讲解",
+      "proportion": "normal",
+      "flavor": "bold_editorial_set",
+      "scene": "Studio transparent acrylic lightboard covered in crisp hand-drawn yellow dry-erase flowcharts explaining {topic}.",
+      "pose": "stands right behind the glass board underlining the winning path with a marker"
+    }
+  ]
+}
