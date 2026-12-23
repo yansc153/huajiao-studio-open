@@ -147,13 +147,19 @@
 
 <br/>
 
-<details>
-<summary>Full 3:4 vertical demo reel &nbsp;&middot;&nbsp; <code>demo-reel-3x4.mp4</code></summary>
+<details open>
+<summary>Full 3:4 vertical demo reel &nbsp;&middot;&nbsp; <code>demo-reel-3x4.mp4</code> &nbsp;&middot;&nbsp; 14.9s @ 30fps</summary>
 <br/>
 
-将上述全部 2.5D 版式、3D 玩具模具与 5 套封面收尾卡通过 `transitions.py` 实心快切串联为完整 3:4 竖版成片：[`./assets/demos/demo-reel-3x4.mp4`](./assets/demos/demo-reel-3x4.mp4)。
-
-<sub>提示：在 GitHub 网页端编辑 README 时拖入该 MP4 文件，即可自动转为原生内嵌播放器。</sub>
+<p align="center">
+  <a href="https://github.com/yansc153/huajiao-studio-open/releases/download/v1.0.0/demo-reel-3x4.mp4">
+    <img src="./assets/demos/demo-reel-preview.gif" alt="Full 3:4 vertical demo reel preview (click for 30fps MP4)" width="320" />
+  </a>
+</p>
+<p align="center">
+  <sub>虚构示例肖像 &rarr; 5 套封面形态 &rarr; 实心快切转场（<code>transitions.py</code>）&rarr; 落款（2&times; 预览）<br/>
+  <a href="https://github.com/yansc153/huajiao-studio-open/releases/download/v1.0.0/demo-reel-3x4.mp4">下载高清 30fps MP4（Release v1.0.0 &middot; 1.4 MB）</a> &nbsp;&middot;&nbsp; <a href="./assets/demos/demo-reel-3x4.mp4">仓库源文件</a></sub>
+</p>
 
 </details>
 
