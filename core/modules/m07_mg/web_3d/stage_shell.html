@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+/*__FONT_CSS__*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: __BG__;
+  color: __INK__;
+  font-family: 'EdHeavy', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 96% 74% at 50% 42%, __BG__ 0%, __BG_DEEP__ 100%);
+}
+#dot-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: radial-gradient(__INK__ 1.2px, transparent 1.2px);
+  background-size: 36px 36px;
+  z-index: 1;
+}
+#gl-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1440px;
+  z-index: 10;
+  pointer-events: none;
+}
+#masthead {
+  position: absolute;
+  top: 46px;
+  left: 58px;
+  right: 96px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'EdMono', monospace;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: __INK_SOFT__;
+  z-index: 30;
+}
+#masthead .star { color: __ACCENT__; font-size: 28px; line-height: 1; }
+#masthead .rule { flex: 1; height: 2px; background: __HAIRLINE__; transform-origin: left center; }
+#masthead .progress-dot { width: 10px; height: 10px; border-radius: 50%; background: __ACCENT__; }
+#header-block {
+  position: absolute;
+  top: 108px;
+  left: 58px;
+  right: 72px;
+  z-index: 25;
+}
+#main-title {
+  font-size: 74px;
+  line-height: 1.08;
+  color: __INK__;
+  letter-spacing: -0.01em;
+  text-shadow: 0 3px 10px rgba(10,18,36,0.38);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+  text-wrap: balance;
+}
+#sub-line {
+  margin-top: 10px;
+  font-family: 'EdSemi', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: __MUTED__;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 6px rgba(10,18,36,0.28);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+#hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+.bar-badge {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #EAE2D1;
+  color: #1B1A18;
+  border: 3.5px solid #1B1A18;
+  border-radius: 14px;
+  padding: 10px 18px 8px 18px;
+  text-align: center;
+  min-width: 170px;
+  box-shadow: 0 4px 0 rgba(20,20,18,0.62), 0 12px 24px rgba(18,18,16,0.28);
+  opacity: 0;
+}
+.bar-badge .val { font-size: 46px; line-height: 1.04; font-weight: 900; color: #1B1A18; white-space: nowrap; }
+.bar-badge .lbl { margin-top: 4px; font-family: 'EdSemi', sans-serif; font-size: 22px; color: #4A463E; white-space: nowrap; }
+.bar-badge.hero { background: #222220; border-color: #E5B633; }
+.bar-badge.hero .val { color: #E5B633; }
+.bar-badge.hero .lbl { color: #EAE2D1; }
+.stamp-3d {
+  position: absolute;
+  right: 68px;
+  top: 782px;
+  background: #CF623B;
+  color: #FFFDF7;
+  border: 4px solid #1B1A18;
+  border-radius: 10px;
+  padding: 12px 26px;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 5px 6px 0 #1B1A18, 0 14px 28px rgba(18,18,16,0.30);
+  opacity: 0;
+}
+.caption-strip {
+  position: absolute;
+  left: 312px;
+  right: 68px;
+  top: 888px;
+  background: __SURFACE__;
+  border: 3px solid __HAIRLINE__;
+  border-left: 8px solid #CF623B;
+  border-radius: 12px;
+  padding: 16px 22px;
+  color: __INK__;
+  font-family: 'EdSemi', sans-serif;
+  font-size: 28px;
+  line-height: 1.32;
+  box-shadow: 0 8px 22px rgba(18,18,16,0.24);
+  opacity: 0;
+}
+#footer-rail {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: 1054px;
+  height: 4px;
+  background: __HAIRLINE__;
+  z-index: 30;
+}
+#footer-rail-fill { height: 100%; width: 0%; background: #CF623B; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dot-grid"></div>
+  <div id="masthead">
+    <span class="star">✦</span>
+    <span>__TAG_ESC__</span>
+    <span class="rule" id="mh-rule"></span>
+    <span class="progress-dot"></span>
+    <span>__ISSUE_ESC__</span>
+  </div>
+  <div id="header-block">
+    <div id="main-title"></div>
+    <div id="sub-line"></div>
+  </div>
+  <canvas id="gl-canvas" width="1080" height="1440"></canvas>
+  <div id="hud-layer"></div>
+  <div id="footer-rail"><div id="footer-rail-fill"></div></div>
+</div>
+<script>/*__THREE_JS__*/</script>
+<script>/*__RIG_JS__*/</script>
+<script>/*__MOLD_JS__*/</script>
+<script>
+const CFG = /*__CFG_JSON__*/;
+const P = CFG.props || {};
+const CUES = CFG.cues || [0.4, 1.2, 2.0];
+const DUR = Math.max(0.8, CFG.duration || 4.0);
+const MT = CFG.motion_tokens || {
+  anticipation_s: 0.08,
+  spring_overshoot: { freq: 14.5, damp: 0.50 },
+  stagger_s: 0.055,
+  enter_exit_ratio: 0.70,
+  follow_through_s: 0.06,
+};
+
+const titleEl = document.getElementById('main-title');
+const subEl = document.getElementById('sub-line');
+const canvas = document.getElementById('gl-canvas');
+const hudLayer = document.getElementById('hud-layer');
+const footerRailEl = document.getElementById('footer-rail');
+if (footerRailEl) {
+  if (CFG.has_bottom_left_pip === true) {
+    footerRailEl.style.left = '316px';
+    footerRailEl.style.right = '120px';
+  } else if (CFG.pip_corner === 'bottom_right') {
+    footerRailEl.style.left = '120px';
+    footerRailEl.style.right = '380px';
+  } else {
+    footerRailEl.style.left = '120px';
+    footerRailEl.style.right = '120px';
+  }
+}
+
+titleEl.textContent = P.title || '';
+subEl.textContent = P.subtitle || '';
+
+const studio = window.createStudio(canvas, CFG);
+studio.hudLayer = hudLayer;
+const activeMold = window.__mountMold3D(CFG.template_id, studio, P, CUES);
+
+window.__dispose = () => {
+  studio.disposeScene();
+};
+
+window.__seek = (t) => {
+  const { clamp, expoOut, prog } = window.ED3D;
+  const mhP = expoOut(prog(t, -0.20, 0.45));
+  document.getElementById('mh-rule').style.transform = `scaleX(${mhP})`;
+  const fr = document.getElementById('footer-rail-fill');
+  if (fr) fr.style.width = `${clamp(t / DUR) * 100}%`;
+
+  const titleP = expoOut(prog(t, -0.24, 0.34));
+  titleEl.style.opacity = String(clamp(titleP * 1.4));
+  titleEl.style.transform = `translateY(${((1 - titleP) * 18).toFixed(1)}px)`;
+  const subP = expoOut(prog(t, -0.18 + MT.follow_through_s, 0.34));
+  subEl.style.opacity = String(clamp(subP * 1.3));
+
+  if (typeof activeMold.seek === 'function') {
+    activeMold.seek(t, DUR);
+  }
+  studio.renderer.render(studio.scene, studio.camera);
+};
+window.__seek(0);
+</script>
+</body>
+</html>

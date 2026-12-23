@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render_map.v8",
+  "description": "M08 渲染时每一段在 3:4 成片里的摆放位置，供 M09 和验收脚本抽查成片是否照 EDL 执行。坐标为 1080x1440 像素。",
+  "type": "object",
+  "required": [
+    "schema",
+    "canvas",
+    "segments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "render_map.v8"
+    },
+    "canvas": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "idx",
+          "kind",
+          "main_rect",
+          "src_crop",
+          "pip_rect"
+        ],
+        "properties": {
+          "idx": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "broll",
+              "mg",
+              "aroll_full"
+            ]
+          },
+          "main_rect": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "主画面在成片里的 x,y,w,h"
+          },
+          "src_crop": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "从源视频裁取的 x,y,w,h（源像素）"
+          },
+          "pip_rect": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "description": "左下圆窗外接正方形 x,y,w,h；无圆窗为 null"
+          }
+        }
+      }
+    },
+    "subtitle_band": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

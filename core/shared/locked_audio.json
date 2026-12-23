@@ -1,0 +1,28 @@
+{
+  "_doc": "锁定音频链参数（来源：_skills/huajiao-studio/scripts/studio_contract.py v6.0 + 2026-12-16 主人锁定）。M05/M08 必须读这里，禁止改值。",
+  "fps": 30,
+  "sample_rate": 48000,
+  "tempo": 1.0,
+  "sentence_pause_s": 0.20,
+  "reversal_breath_pad_s": 0.26,
+  "jcut_lead_s": 0.18,
+  "voice_pre_lufs": -20.0,
+  "eq": [
+    {"type": "peak", "freq_hz": 165, "gain_db": -3.5, "note": "去箱音"},
+    {"type": "peak", "freq_hz": 2900, "gain_db": 4.0, "note": "补贴耳"},
+    {"type": "peak", "freq_hz": 9500, "gain_db": 2.5, "note": "空气感"}
+  ],
+  "loudnorm": {"mode": "two_pass_linear", "target_lufs": -15.5, "tolerance_lufs": 1.0},
+  "alimiter": "disabled",
+  "bgm": {
+    "file_key": "bgm",
+    "relative_db": -10.5,
+    "hpf_hz": 140,
+    "lpf_hz": 5000,
+    "pocket_eq_hz": 1900,
+    "pocket_eq_gain_db": -8.5,
+    "sidechain": {"threshold": 0.035, "ratio": 4.5, "attack_ms": 12, "release_ms": 260}
+  },
+  "act_sep_db_range": [15.5, 24.5],
+  "enable_sfx": false
+}

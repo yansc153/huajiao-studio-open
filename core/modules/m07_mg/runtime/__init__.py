@@ -1,0 +1,68 @@
+"""Runtime helpers for M07 Plan-A Editorial & 3D renderers."""
+from __future__ import annotations
+
+from modules.m07_mg.runtime.chromium import (
+    chromium_launch_args,
+    detect_m07_video_encoder,
+    find_bin,
+    find_chromium_executable,
+    font_file_uris,
+    open_checked_page,
+    safe_ffmpeg_pipe,
+    slice_mp4_frames,
+    thread_chromium_session,
+)
+from modules.m07_mg.runtime.registry import (
+    ED_3D_SPECS,
+    EDITORIAL_LAYOUTS,
+    MOTION_PRIMITIVES,
+    MOTION_TOKENS,
+    PLAN_A_CHASSIS,
+    available_3d_molds,
+    build_editorial_3d_html,
+    build_editorial_html,
+    get_palette,
+    img_to_data_url,
+    is_editorial_template,
+    load_3d_specs,
+    validate_editorial_props,
+)
+from modules.m07_mg.runtime.vision_matte import (
+    alpha_blit_rgba,
+    apply_jqq_sticker_outline,
+    build_jqq_sticker_masks,
+    extract_person_matte_vision,
+    make_framed_shoulder_badge,
+    render_depth_hero_composite,
+)
+
+__all__ = [
+    "ED_3D_SPECS",
+    "EDITORIAL_LAYOUTS",
+    "MOTION_PRIMITIVES",
+    "MOTION_TOKENS",
+    "PLAN_A_CHASSIS",
+    "alpha_blit_rgba",
+    "apply_jqq_sticker_outline",
+    "available_3d_molds",
+    "build_editorial_3d_html",
+    "build_editorial_html",
+    "build_jqq_sticker_masks",
+    "chromium_launch_args",
+    "detect_m07_video_encoder",
+    "extract_person_matte_vision",
+    "find_bin",
+    "find_chromium_executable",
+    "font_file_uris",
+    "get_palette",
+    "img_to_data_url",
+    "is_editorial_template",
+    "load_3d_specs",
+    "make_framed_shoulder_badge",
+    "open_checked_page",
+    "render_depth_hero_composite",
+    "safe_ffmpeg_pipe",
+    "slice_mp4_frames",
+    "thread_chromium_session",
+    "validate_editorial_props",
+]

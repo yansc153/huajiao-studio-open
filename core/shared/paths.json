@@ -1,0 +1,37 @@
+{
+  "_doc": "Open Edition universal path & model configuration. Override via environment variables (.env) or creator_profile/brand.json.",
+  "project_root": "..",
+  "episodes_dir": "episodes",
+  "redlines_yaml": "creator_profile/voice_profile.md",
+  "author_profile": "creator_profile/voice_profile.md",
+  "voice_samples_dir": "creator_profile/voice_samples",
+  "illustrations_dir": "assets/illustrations",
+  "visual_style_dir": "assets/visual_style",
+  "bgm": "assets/bgm/default_bgm.mp3",
+  "fonts_dir": "assets/fonts",
+  "cover_free_vault": "templates/free/cover_forms_5.json",
+  "cover_pro_vault": "templates/pro/cover_vault_53.json",
+  "pro_layouts_2d_dir": "templates/pro/layouts_2d",
+  "pro_molds_3d_dir": "templates/pro/molds_3d",
+  "real_photos": "creator_profile",
+  "expression_masters": "creator_profile/expressions",
+  "cover_title_rules_v8": "core/shared/cover_title_rules.md",
+  "llm": {
+    "backends": [
+      {
+        "name": "openai_compat",
+        "base_url": "${OPENAI_BASE_URL:-https://api.openai.com/v1}",
+        "api_key_env": "OPENAI_API_KEY",
+        "key_file": null,
+        "models": {
+          "text": "${HJ_LLM_MODEL_TEXT:-gpt-4o-mini}",
+          "think": "${HJ_LLM_MODEL_THINK:-gpt-4o}",
+          "fast": "${HJ_LLM_MODEL_FAST:-gpt-4o-mini}",
+          "vision": "${HJ_LLM_MODEL_VISION:-gpt-4o}"
+        }
+      }
+    ],
+    "timeout_s": 120,
+    "retries": 2
+  }
+}

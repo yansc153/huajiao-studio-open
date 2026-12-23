@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+/*__FONT_CSS__*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: __BG__;
+  color: __INK__;
+  font-family: 'EdHeavy', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 92% 76% at 50% 34%, __BG__ 0%, __BG_DEEP__ 100%);
+  perspective: 1400px;
+}
+#cam-rig {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  transform-origin: 50% 42%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#dot-grid {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: radial-gradient(__INK__ 1.25px, transparent 1.25px);
+  background-size: 36px 36px;
+  z-index: 2;
+}
+.benday-paper {
+  background-image: radial-gradient(rgba(27,26,24,0.065) 1.45px, transparent 1.45px);
+  background-size: 8px 8px;
+}
+.ao-card {
+  box-shadow:
+    0 2px 3px rgba(18, 18, 16, 0.34),
+    0 14px 28px rgba(18, 18, 16, 0.24),
+    inset 0 1px 0 rgba(255, 250, 240, 0.38);
+}
+#masthead {
+  position: absolute;
+  top: 46px;
+  left: 58px;
+  right: 120px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'EdMono', monospace;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: __INK_SOFT__;
+  z-index: 30;
+}
+#masthead .star { color: __ACCENT__; font-size: 28px; line-height: 1; }
+#masthead .rule { flex: 1; height: 2px; background: __HAIRLINE__; transform-origin: left center; }
+#masthead .progress-dot { width: 10px; height: 10px; border-radius: 50%; background: __ACCENT__; }
+#content {
+  position: relative;
+  width: 1080px;
+  height: 1440px;
+  z-index: 15;
+  transform-style: preserve-3d;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.mask-clip { overflow: hidden; display: inline-block; }
+.shutter-wrap { position: relative; display: block; }
+.shutter-ghost { visibility: hidden; display: block; }
+.shutter-slice { position: absolute; inset: 0; will-change: transform; }
+.stamp {
+  display: inline-block;
+  border: 5px solid __ACCENT__;
+  color: __ACCENT__;
+  background: __STAMP_BG__;
+  padding: 10px 26px;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 3px rgba(20, 18, 16, 0.35),
+    0 12px 22px rgba(20, 18, 16, 0.24),
+    inset 0 1px 0 rgba(255, 250, 240, 0.42);
+}
+.stamp-solid {
+  display: inline-block;
+  background: __ACCENT__;
+  color: #EAE2D1;
+  padding: 12px 28px;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 3px rgba(20, 18, 16, 0.42),
+    0 14px 26px rgba(20, 18, 16, 0.28),
+    inset 0 1px 0 rgba(255, 232, 215, 0.36);
+}
+.tape {
+  display: inline-block;
+  background: #E5B633;
+  color: #1B1A18;
+  padding: 10px 26px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 2px 3px rgba(20, 18, 16, 0.32),
+    0 12px 24px rgba(20, 18, 16, 0.22),
+    inset 0 1px 0 rgba(255, 250, 230, 0.55);
+  border-left: 5px solid #CF623B;
+}
+.illus-drop {
+  filter: drop-shadow(0 3px 4px rgba(18,18,16,0.34)) drop-shadow(0 18px 26px rgba(18,18,16,0.24));
+  user-select: none;
+  pointer-events: none;
+}
+.editorial-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: __SURFACE__;
+  border: 2px solid __HAIRLINE__;
+  color: __INK__;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-family: 'EdSemi', sans-serif;
+  font-size: 28px;
+  box-shadow:
+    0 2px 3px rgba(18, 18, 16, 0.28),
+    0 10px 20px rgba(18, 18, 16, 0.18),
+    inset 0 1px 0 rgba(255, 250, 240, 0.25);
+}
+.mono-sub { font-family: 'EdMono', 'EdSemi', monospace; letter-spacing: 0.06em; }
+#footer-rail {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: 1054px;
+  height: 3px;
+  background: __HAIRLINE__;
+  z-index: 25;
+}
+#footer-rail-fill { height: 100%; width: 0%; background: __ACCENT__; }
+.corner-mark {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #CF623B;
+  border-style: solid;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;pointer-events:none;">
+  <defs>
+    <filter id="vb-f0" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur id="vb-b0" stdDeviation="0 0" /></filter>
+    <filter id="vb-f1" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur id="vb-b1" stdDeviation="0 0" /></filter>
+    <filter id="vb-f2" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur id="vb-b2" stdDeviation="0 0" /></filter>
+    <filter id="vb-f3" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur id="vb-b3" stdDeviation="0 0" /></filter>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="cam-rig">
+    <div id="dot-grid" data-depth="0.25"></div>
+    <div id="masthead" data-depth="0.65">
+      <span class="star">✦</span>
+      <span id="mh-tag">__TAG_ESC__</span>
+      <span class="rule" id="mh-rule"></span>
+      <span class="progress-dot"></span>
+      <span id="mh-num">__ISSUE_ESC__</span>
+    </div>
+    <div id="content"></div>
+    <div id="footer-rail" data-depth="0.85"><div id="footer-rail-fill"></div></div>
+  </div>
+</div>
+
+<script>
+window.__ED2D_LAYOUTS__ = window.__ED2D_LAYOUTS__ || {};
+window.registerLayout2D = (id, factory) => {
+  window.__ED2D_LAYOUTS__[id] = factory;
+};
+
+const CFG = /*__CFG_JSON__*/;
+const P = CFG.props || {};
+const PAL = CFG.pal;
+const CUES = CFG.cues || [];
+const DUR = Math.max(0.5, CFG.duration || 4.0);
+const MOT = new Set(CFG.motions || []);
+const MT = CFG.motion_tokens || {
+  anticipation_s: 0.08,
+  spring_overshoot: { freq: 14.5, damp: 0.50 },
+  stagger_s: 0.055,
+  enter_exit_ratio: 0.70,
+  follow_through_s: 0.06,
+};
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smoothstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const expoOut = (x) => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -9.2 * x); };
+const prog = (t, a, d = 0.45) => clamp((t - a) / Math.max(0.05, d));
+
+function springCrit(dt, freq = MT.spring_overshoot.freq, damp = MT.spring_overshoot.damp) {
+  if (dt <= 0) return 0;
+  const w0 = freq;
+  const wd = w0 * Math.sqrt(Math.max(0.01, 1 - damp * damp));
+  const env = Math.exp(-damp * w0 * dt);
+  return 1 - env * (Math.cos(wd * dt) + (damp * w0 / wd) * Math.sin(wd * dt));
+}
+
+function slamWithAnticipation(dt) {
+  const ant = MT.anticipation_s || 0.08;
+  if (dt < -ant) return { opacity: 0, scale: 2.20, shakeDt: -1 };
+  if (dt < 0.04) {
+    const u = clamp((dt + ant) / (ant + 0.04));
+    return { opacity: clamp(u * 2.4), scale: 1.92 + 0.30 * smoothstep(u), shakeDt: -1 };
+  }
+  if (dt < 0.14) {
+    const u = (dt - 0.04) / 0.10;
+    const e = u * u * u;
+    return { opacity: 1, scale: 2.22 - 1.32 * e, shakeDt: -1 };
+  }
+  const post = dt - 0.14;
+  const sp = springCrit(post, 20.0, 0.44);
+  return { opacity: 1, scale: 0.90 + 0.10 * sp, shakeDt: post };
+}
+
+function impulseRecoil(t, impactT, amp = 1.0) {
+  const dt = t - impactT;
+  if (dt <= 0 || dt > 0.72) return 0;
+  return Math.exp(-11.5 * dt) * Math.sin(32.0 * dt) * amp;
+}
+
+function stampShake(shakeDt, amp = 10.5) {
+  if (shakeDt <= 0 || shakeDt > 0.24) return { sx: 0, sy: 0 };
+  const decay = Math.exp(-12.5 * shakeDt);
+  return {
+    sx: decay * Math.sin(105.0 * shakeDt) * amp,
+    sy: decay * Math.cos(92.0 * shakeDt) * (amp * 0.78),
+  };
+}
+
+function stampBurstHtml(id) {
+  const angles = [-150, -90, -30, 30, 90, 150];
+  const lines = angles.map((deg, idx) => {
+    const rad = deg * Math.PI / 180;
+    const x1 = Math.cos(rad) * 44;
+    const y1 = Math.sin(rad) * 28;
+    const x2 = Math.cos(rad) * 112;
+    const y2 = Math.sin(rad) * 76;
+    const col = idx % 2 === 0 ? '#CF623B' : '#E5B633';
+    return `<line id="${id}-r${idx}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="96" stroke-dashoffset="96" />`;
+  }).join('');
+  return `<svg id="${id}" viewBox="-135 -95 270 190" style="position:absolute;left:50%;top:50%;width:270px;height:190px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;z-index:-1;opacity:0;">${lines}</svg>`;
+}
+
+function animateStampBurst(id, shakeDt) {
+  const svg = document.getElementById(id);
+  if (!svg) return;
+  if (shakeDt <= 0 || shakeDt > 0.42) {
+    svg.style.opacity = '0';
+    return;
+  }
+  const u = clamp(shakeDt / 0.38);
+  const op = u < 0.22 ? (u / 0.22) : Math.max(0, 1 - (u - 0.22) / 0.78);
+  svg.style.opacity = op.toFixed(3);
+  const dashOff = 96 * (1 - expoOut(u * 1.45)) - 64 * smoothstep(Math.max(0, (u - 0.34) / 0.66));
+  for (let i = 0; i < 6; i++) {
+    const ln = document.getElementById(`${id}-r${i}`);
+    if (ln) ln.setAttribute('stroke-dashoffset', dashOff.toFixed(1));
+  }
+}
+
+function applyVelBlur(el, blurId, posFn, t, maxBlur = 20) {
+  if (!el) return;
+  const eps = 0.008;
+  const p0 = posFn(t - eps);
+  const p1 = posFn(t + eps);
+  const vx = (p1.x - p0.x) / (2 * eps);
+  const vy = (p1.y - p0.y) / (2 * eps);
+  const spd = Math.hypot(vx, vy);
+  const bNode = document.getElementById(blurId);
+  if (!bNode) return;
+  if (spd > 400) {
+    const bx = Math.min(maxBlur, Math.abs(vx) * 0.0115);
+    const by = Math.min(maxBlur, Math.abs(vy) * 0.0115);
+    bNode.setAttribute('stdDeviation', `${bx.toFixed(2)} ${by.toFixed(2)}`);
+    el.style.filter = `url(#${blurId.replace('vb-b', 'vb-f')})`;
+  } else {
+    bNode.setAttribute('stdDeviation', '0 0');
+    el.style.filter = 'none';
+  }
+}
+
+function shutterHtml(idPrefix, textHtml, styleStr) {
+  const clips = [
+    'inset(0% 0% 79% 0%)',
+    'inset(19% 0% 59% 0%)',
+    'inset(39% 0% 39% 0%)',
+    'inset(59% 0% 19% 0%)',
+    'inset(79% 0% 0% 0%)',
+  ];
+  return `<div class="shutter-wrap" style="${styleStr}">
+    <span class="shutter-ghost">${textHtml}</span>
+    ${clips.map((cp, i) => `<div id="${idPrefix}-s${i}" class="shutter-slice" style="clip-path:${cp};">${textHtml}</div>`).join('')}
+  </div>`;
+}
+
+function animateShutter(idPrefix, t, startT = 0.0, dir = 1) {
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById(`${idPrefix}-s${i}`);
+    if (!el) continue;
+    const sliceStart = startT + i * 0.016;
+    const p = clamp((t - sliceStart) / 0.18);
+    const e = p <= 0 ? 0 : (p >= 1 ? 1 : (1 - Math.pow(1 - p, 3.2) * Math.cos(p * Math.PI * 1.1)));
+    const shift = (1 - e) * (i % 2 === 0 ? 58 : -58) * dir;
+    el.style.transform = `translateX(${shift.toFixed(2)}px)`;
+    el.style.opacity = String(clamp(0.78 + 0.22 * p, 0.78, 1.0));
+  }
+}
+
+function evalCamera(t, opts = {}) {
+  const u = clamp(t / Math.max(0.5, DUR));
+  const easeU = smoothstep(u);
+  let scale = 1.0, panX = 0, panY = 0, rotY = 0, rotX = 0;
+  const perspPx = opts.persp3D ? 1100 : 1400;
+
+  if (opts.persp3D) {
+    const pullP = expoOut(prog(t, -0.04, 0.58));
+    rotY = -18.0 + 15.5 * pullP;
+    rotX = 8.0 - 7.0 * pullP;
+    const pullSc = 1.26 - 0.26 * pullP;
+    const pushSc = (opts.zoomEnd ? (opts.zoomEnd - 1.0) : 0.12) * smoothstep(clamp((t - 0.45) / Math.max(0.6, DUR - 0.45)));
+    scale = pullSc + pushSc;
+    panX = Math.sin(u * Math.PI) * (opts.panAmpX ?? 16);
+    panY = (easeU - 0.5) * (opts.panAmpY ?? -18);
+  } else if (opts.gentleTail) {
+    const slamSc = t <= 0 ? 0.20 : 0.20 * (1 - springCrit(t * 1.25, 16.0, 0.52));
+    const pushEarly = 0.11 * smoothstep(clamp((t - 0.28) / 0.95));
+    const tailDrift = 0.014 * smoothstep(clamp((t - 1.25) / Math.max(0.8, DUR - 1.25)));
+    scale = 1.0 + slamSc + pushEarly + tailDrift;
+    panX = Math.sin(clamp(t / 1.25) * Math.PI) * 6;
+    panY = -10 * smoothstep(clamp(t / 1.25));
+  } else if (opts.entrySlam) {
+    const slamSc = t <= 0 ? 0.20 : 0.20 * (1 - springCrit(t * 1.25, 16.0, 0.52));
+    const pushSc = ((opts.zoomEnd ?? 1.15) - 1.0) * smoothstep(clamp((t - 0.24) / Math.max(0.5, DUR - 0.24)));
+    scale = 1.0 + slamSc + pushSc;
+    panX = Math.sin(u * Math.PI) * (opts.panAmpX ?? 18);
+    panY = (easeU - 0.5) * (opts.panAmpY ?? -22);
+  } else {
+    const zEnd = opts.zoomEnd ?? 1.14;
+    scale = 1.0 + (zEnd - 1.0) * easeU;
+    panX = Math.sin(u * Math.PI) * (opts.panAmpX ?? 14);
+    panY = (easeU - 0.5) * (opts.panAmpY ?? -16);
+  }
+  return { scale, panX, panY, rotX, rotY, perspPx };
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 语义不断词折行：优先按显式 \n 或中文标点/Intl.Segmenter 词界折行，绝不硬劈双字词
+function wrapSemanticLines(text, maxChars = 8) {
+  const raw = String(text ?? '').trim();
+  if (!raw) return [];
+  if (raw.includes('\n')) {
+    return raw.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  }
+  if (raw.length <= maxChars) return [raw];
+  let tokens = [];
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    const seg = new Intl.Segmenter('zh-CN', { granularity: 'word' });
+    for (const part of seg.segment(raw)) {
+      if (part.segment.trim()) tokens.push(part.segment);
+    }
+  } else {
+    tokens = raw.match(/[A-Za-z0-9.%+-]+|[\u4e00-\u9fff]{1,2}|[^\s]/g) || [raw];
+  }
+  const lines = [];
+  let cur = '';
+  for (const tok of tokens) {
+    if (cur && (cur.length + tok.length) > maxChars) {
+      lines.push(cur);
+      cur = tok;
+    } else {
+      cur += tok;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function wrapSemanticHtml(text, maxChars = 8) {
+  return wrapSemanticLines(text, maxChars).map(esc).join('<br/>');
+}
+
+function illusImg(uri, id, cls = 'illus-drop', style = '') {
+  if (!uri) return '';
+  return `<img id="${id}" class="${cls}" src="${uri}" style="${style}" />`;
+}
+
+const HELPERS = {
+  clamp, smoothstep, expoOut, prog, springCrit, slamWithAnticipation,
+  impulseRecoil, stampShake, stampBurstHtml, animateStampBurst,
+  applyVelBlur, shutterHtml, animateShutter, esc, wrapSemanticLines, wrapSemanticHtml, illusImg,
+};
+</script>
+<script>
+/*__LAYOUT_JS__*/
+</script>
+<script>
+const content = document.getElementById('content');
+const camRig = document.getElementById('cam-rig');
+const footerRailEl = document.getElementById('footer-rail');
+if (footerRailEl) {
+  if (CFG.has_bottom_left_pip === true) {
+    footerRailEl.style.left = '316px';
+    footerRailEl.style.right = '120px';
+  } else if (CFG.pip_corner === 'bottom_right') {
+    footerRailEl.style.left = '120px';
+    footerRailEl.style.right = '380px';
+  } else {
+    footerRailEl.style.left = '120px';
+    footerRailEl.style.right = '120px';
+  }
+}
+const layoutFactory = window.__ED2D_LAYOUTS__[CFG.template_id];
+if (typeof layoutFactory !== 'function') {
+  throw new Error('Unknown 2D editorial layout: ' + CFG.template_id);
+}
+const activeLayout = layoutFactory({
+  P, PAL, CUES, DUR, MOT, MT, CFG, content, helpers: HELPERS,
+});
+const camOpts = activeLayout.camOpts || { entrySlam: true, zoomEnd: 1.15, panAmpX: 18, panAmpY: -22 };
+const seekFn = activeLayout.seek || (() => ({ sx: 0, sy: 0 }));
+
+window.__seek = (t) => {
+  const mhP = expoOut(prog(t, -0.20, 0.45));
+  document.getElementById('mh-rule').style.transform = `scaleX(${mhP})`;
+  const fr = document.getElementById('footer-rail-fill');
+  if (fr) fr.style.width = `${clamp(t / DUR) * 100}%`;
+
+  const res = seekFn(t) || { sx: 0, sy: 0 };
+  const cam = evalCamera(t, camOpts);
+  const rx = cam.rotX.toFixed(2);
+  const ry = cam.rotY.toFixed(2);
+  const totalScale = cam.scale + (res.camZoomAdd || 0);
+  const tx = (cam.panX + (res.camDx || 0) + (res.sx || 0)).toFixed(2);
+  const ty = (cam.panY + (res.camDy || 0) + (res.sy || 0)).toFixed(2);
+  camRig.style.transform = `perspective(${cam.perspPx}px) translate3d(${tx}px, ${ty}px, 0) scale(${totalScale.toFixed(4)}) rotateY(${ry}deg) rotateX(${rx}deg)`;
+
+  const dg = document.getElementById('dot-grid');
+  if (dg) {
+    dg.style.transform = `translate3d(${((-cam.panX - (res.camDx || 0)) * 0.75).toFixed(1)}px, ${((-cam.panY - (res.camDy || 0)) * 0.75).toFixed(1)}px, 0)`;
+  }
+};
+window.__seek(0);
+</script>
+</body>
+</html>

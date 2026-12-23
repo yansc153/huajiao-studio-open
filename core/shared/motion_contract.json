@@ -1,0 +1,29 @@
+{
+  "schema": "motion_contract.v1",
+  "fps": 30,
+  "alpha_dissolve_allowed": false,
+  "transition_median_ms_max": 200.0,
+  "max_single_bg_hold_s": 8.0,
+  "easing": {
+    "snappy_wipe": [0.08, 0.96, 0.18, 1.0],
+    "snappy_pan": [0.10, 0.94, 0.22, 1.0]
+  },
+  "durations_frames": {
+    "E3_RAZOR_SLANT_WIPE": 5,
+    "E1_GALLERY_PAN_RL": 5,
+    "E2_SHARED_WORLD_PAN": 6,
+    "E4_SHUTTER_SPLIT_OVERLAP": 6,
+    "E6_WHIP_ZOOM_CUT": 5,
+    "E7_DEPTH_CARD_FLIP": 6,
+    "E8_ZOOM_PULL_THROUGH": 6,
+    "HARD_CUT_0F": 0
+  },
+  "dof": {
+    "exit_scale": 0.93,
+    "exit_brightness": 0.78,
+    "exit_blur_k": 5,
+    "enter_scale": 1.07,
+    "edge_shadow_alpha": 0.34,
+    "edge_highlight_alpha": 0.32
+  }
+}

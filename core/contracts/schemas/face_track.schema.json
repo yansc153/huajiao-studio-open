@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "face_track.v8",
+  "description": "cut.mp4 里人脸位置，至少每秒 2 个采样，供 M08 圆窗跟脸。坐标为源视频像素。",
+  "type": "object",
+  "required": ["schema", "src_w", "src_h", "samples"],
+  "properties": {
+    "schema": {"const": "face_track.v8"},
+    "src_w": {"type": "integer"}, "src_h": {"type": "integer"},
+    "samples": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["t", "cx", "cy", "face_w", "face_h", "conf"],
+        "properties": {"t": {"type": "number"}, "cx": {"type": "number"}, "cy": {"type": "number"},
+          "face_w": {"type": "number"}, "face_h": {"type": "number"}, "conf": {"type": "number", "minimum": 0, "maximum": 1}}}
+    }
+  }
+}

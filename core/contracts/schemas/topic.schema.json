@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "topic.v8",
+  "type": "object",
+  "required": ["schema", "ep_id", "title_working", "core_line", "track", "source_posts", "picked_rank"],
+  "properties": {
+    "schema": {"const": "topic.v8"},
+    "ep_id": {"type": "string", "pattern": "^EP[0-9]{2,3}_[A-Za-z0-9_]+$"},
+    "title_working": {"type": "string", "minLength": 2},
+    "core_line": {"type": "string", "minLength": 6, "description": "一题一核：一句话因果主线"},
+    "track": {"enum": ["karl", "sevenjoey"]},
+    "source_posts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["url", "platform", "media"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https?://"},
+          "platform": {"type": "string"},
+          "media": {"type": "array", "items": {"type": "string"}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "visual_events_hint": {"type": "array", "items": {"type": "string"}},
+    "scores": {"type": "object", "additionalProperties": {"type": "number"}},
+    "picked_rank": {"type": "integer", "minimum": 1, "maximum": 3},
+    "created_at": {"type": "string"}
+  }
+}

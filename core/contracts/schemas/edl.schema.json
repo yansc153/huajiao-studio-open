@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edl.v8",
+  "description": "M06 画面规划结果：整条片子每一段放什么。M07/M08 只照这份执行，自己不做判断。时间为 cut.mp4 时间轴秒数。",
+  "type": "object",
+  "required": ["schema", "ep_id", "duration_s", "fps", "segments", "stats", "critic"],
+  "properties": {
+    "schema": {"const": "edl.v8"},
+    "ep_id": {"type": "string"},
+    "duration_s": {"type": "number"},
+    "fps": {"const": 30},
+    "segments": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["idx", "start", "end", "sentence_ids", "kind", "intent", "reason", "pip"],
+        "properties": {
+          "idx": {"type": "integer", "minimum": 0},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number"},
+          "sentence_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "kind": {"enum": ["broll", "mg", "aroll_full"]},
+          "beat_type": {"enum": ["claim", "number", "compare", "process", "example", "emotion", "punchline", "hook", "cta"]},
+          "intent": {"type": "string", "minLength": 4, "description": "观众此刻要看见什么"},
+          "reason": {"type": "string", "minLength": 4, "description": "为什么选这个画面"},
+          "pip": {"type": "boolean", "description": "左下圆窗是否显示（aroll_full 时必须 false）"},
+          "broll": {
+            "type": ["object", "null"],
+            "required": ["source_id", "seg_id", "src_in", "src_out"],
+            "properties": {"source_id": {"type": "string"}, "seg_id": {"type": "string"}, "src_in": {"type": "number"}, "src_out": {"type": "number"}}
+          },
+          "mg": {
+            "type": ["object", "null"],
+            "required": ["template_id", "props", "cues", "facts_ref"],
+            "properties": {
+              "template_id": {"type": "string"},
+              "props": {"type": "object"},
+              "cues": {"type": "array", "items": {"type": "object", "required": ["index", "t"], "properties": {"index": {"type": "integer"}, "t": {"type": "number"}}}},
+              "facts_ref": {"type": "array", "items": {"type": "string"}, "description": "props 里每个数字在 02_fact_check.md 里的原文"}
+            }
+          },
+          "score": {"type": "number", "description": "M06 自审的画面匹配分 0-10"},
+          "sticker_label": {"type": ["string", "null"], "description": "可选角标/贴纸文案"},
+          "micro_events": {
+            "type": "array",
+            "description": "镜头内每 1.5-2.5s 焦点微事件列表（适用于 >3.5s 的录屏/UI/演示镜）",
+            "items": {
+              "type": "object",
+              "required": ["t_rel", "type"],
+              "properties": {
+                "t_rel": {"type": "number", "minimum": 0},
+                "type": {"enum": ["roi_zoom", "highlight_line", "cursor_move", "card_reveal"]},
+                "rect": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+                "label": {"type": "string"}
+              }
+            }
+          },
+          "chapter_slate": {
+            "type": ["object", "null"],
+            "description": "主段落切换点 0.35s 花椒杂志风数字章节牌（01-05）",
+            "properties": {
+              "number": {"type": "string", "pattern": "^0[1-5]$"},
+              "title": {"type": "string"},
+              "duration_s": {"type": "number", "minimum": 0.25, "maximum": 0.5},
+              "transition": {"type": "string"}
+            }
+          },
+          "evidence_wall": {
+            "type": ["object", "null"],
+            "description": "aroll_full 可选抠像肩后证据墙真实图片槽位",
+            "properties": {
+              "images": {"type": "array", "items": {"type": "string"}},
+              "captions": {"type": "array", "items": {"type": "string"}},
+              "dim_bg": {"type": "number", "minimum": 0.4, "maximum": 1.0}
+            }
+          },
+          "pip_corner": {
+            "type": ["string", "null"],
+            "enum": ["bottom_left", "top_right", "bottom_right", null],
+            "description": "M08 PiP 跨镜避让锚位记录"
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": ["mg_ratio", "mg_template_count", "aroll_full_count", "broll_reuse_count"],
+      "properties": {
+        "mg_ratio": {"type": "number"},
+        "broll_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "mg_template_count": {"type": "integer"},
+        "aroll_full_count": {"type": "integer"},
+        "broll_reuse_count": {"type": "integer"}
+      }
+    },
+    "critic": {
+      "type": "object", "required": ["rounds", "min_score", "mean_score"],
+      "properties": {"rounds": {"type": "integer", "minimum": 1, "maximum": 3}, "min_score": {"type": "number"}, "mean_score": {"type": "number"}, "model": {"type": "string"}}
+    }
+  }
+}

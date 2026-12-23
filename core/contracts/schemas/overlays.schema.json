@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "overlays.planA.v1",
+  "description": "方案 A 动态叠加层清单：M06 产出，M08 按时间戳叠加渲染。",
+  "type": "object",
+  "required": ["schema", "ep_id", "items"],
+  "properties": {
+    "schema": {"const": "overlays.planA.v1"},
+    "ep_id": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seg_idx", "widget", "t_in", "t_out", "anchor", "text", "subtext", "accent"],
+        "properties": {
+          "seg_idx": {"type": "integer", "minimum": 0},
+          "widget": {"type": "string", "minLength": 1},
+          "t_in": {"type": "number", "minimum": 0},
+          "t_out": {"type": "number", "minimum": 0},
+          "anchor": {"type": "string", "minLength": 1},
+          "text": {"type": "string"},
+          "subtext": {"type": ["string", "null"]},
+          "accent": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

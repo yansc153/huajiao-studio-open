@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory.v8",
+  "description": "B-roll 素材说明书：每条原片切成镜头，每个镜头写清画面内容。M06 只靠这份文件选画面。",
+  "type": "object",
+  "required": ["schema", "ep_id", "sources"],
+  "properties": {
+    "schema": {"const": "inventory.v8"},
+    "ep_id": {"type": "string"},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "path", "credit", "duration_s", "width", "height", "fps", "segments"],
+        "properties": {
+          "source_id": {"type": "string", "pattern": "^S[0-9]{2}$"},
+          "path": {"type": "string", "description": "相对期目录，如 broll/sources/S01.mp4"},
+          "origin_url": {"type": "string"},
+          "credit": {"type": "string"},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "width": {"type": "integer"},
+          "height": {"type": "integer"},
+          "fps": {"type": "number"},
+          "segments": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["seg_id", "start_s", "end_s", "desc", "visible", "motion", "action_complete", "best_moment_s", "quality", "has_burned_subs", "dhash"],
+              "properties": {
+                "seg_id": {"type": "string", "pattern": "^S[0-9]{2}_[0-9]{3}$"},
+                "start_s": {"type": "number", "minimum": 0},
+                "end_s": {"type": "number"},
+                "desc": {"type": "string", "minLength": 6, "description": "中文一句话：画面里看得见什么在发生"},
+                "visible": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "画面里可见的关键实体/文字"},
+                "motion": {"enum": ["static", "pan_zoom", "action", "ui_interaction", "talking_head", "result_reveal"]},
+                "action_complete": {"type": "boolean", "description": "这段动作在 start..end 内是否完整，不完整的不许单独用"},
+                "best_moment_s": {"type": "number"},
+                "quality": {"type": "number", "minimum": 0, "maximum": 1},
+                "has_burned_subs": {"type": "boolean"},
+                "subs_crop_bottom_ratio": {"type": "number", "minimum": 0, "maximum": 0.18},
+                "dhash": {"type": "string", "pattern": "^[0-9a-f]{16}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

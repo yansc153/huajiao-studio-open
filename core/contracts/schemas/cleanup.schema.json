@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cleanup.v8",
+  "type": "object",
+  "required": ["schema", "sent_platforms", "deleted", "kept", "freed_mb"],
+  "properties": {
+    "schema": {"const": "cleanup.v8"},
+    "sent_platforms": {"type": "array", "items": {"enum": ["xhs", "douyin", "channels", "bilibili"]}},
+    "sent_at": {"type": "string"},
+    "deleted": {"type": "array", "items": {"type": "string"}},
+    "kept": {"type": "array", "items": {"type": "string"}},
+    "freed_mb": {"type": "number"},
+    "ctr_feedback": {"type": "object"}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "words.v8",
+  "description": "粗剪后 cut.mp4 时间轴上的逐字时间戳、句子和重音。时间全部是 cut.mp4 的秒数。",
+  "type": "object",
+  "required": ["schema", "duration_s", "fps", "words", "sentences", "emphasis"],
+  "properties": {
+    "schema": {"const": "words.v8"},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "fps": {"const": 30},
+    "words": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["w", "start", "end"],
+        "properties": {"w": {"type": "string", "minLength": 1}, "start": {"type": "number", "minimum": 0}, "end": {"type": "number"}, "conf": {"type": "number"}}}
+    },
+    "sentences": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["sid", "text", "start", "end", "word_range"],
+        "properties": {
+          "sid": {"type": "string", "pattern": "^C[0-9]{2,3}$"},
+          "text": {"type": "string"},
+          "start": {"type": "number"}, "end": {"type": "number"},
+          "word_range": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}
+        }}
+    },
+    "emphasis": {
+      "type": "array",
+      "items": {"type": "object", "required": ["t", "score"],
+        "properties": {"t": {"type": "number"}, "score": {"type": "number", "minimum": 0, "maximum": 1}, "reason": {"type": "string"}}}
+    }
+  }
+}

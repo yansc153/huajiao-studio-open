@@ -1,0 +1,29 @@
+{
+  "schema": "ed_3d_specs.v1",
+  "edition": "open",
+  "pro_pack_note": "Open Edition ships 2 self-authored Three.js toy molds (PipelineTrack, FlipBox). Drop the ¥39.99 Pro Pack into templates/pro/molds_3d/ to unlock all 10.",
+  "molds": {
+    "ED_3D_PipelineTrack": {
+      "id": "ED_3D_PipelineTrack",
+      "file": "pipeline_track.js",
+      "title": "3D模块化流水线轨道",
+      "scene": "端到端工作流与三步流转",
+      "pip_default": true,
+      "settle_time_s": 1.9,
+      "default_motions": ["M01", "M03", "M06", "M07", "M10"],
+      "required_props": ["title", "steps"],
+      "is_3d": true
+    },
+    "ED_3D_FlipBox": {
+      "id": "ED_3D_FlipBox",
+      "file": "flip_box.js",
+      "title": "3D翻转拆解玩具盒",
+      "scene": "资产拆解与机制揭秘",
+      "pip_default": true,
+      "settle_time_s": 1.8,
+      "default_motions": ["M01", "M03", "M05", "M06", "M10"],
+      "required_props": ["title", "cards"],
+      "is_3d": true
+    }
+  }
+}

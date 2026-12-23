@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "qc.v8",
+  "type": "object",
+  "required": ["schema", "status", "checks", "edl_alignment", "contact_sheet"],
+  "properties": {
+    "schema": {"const": "qc.v8"},
+    "status": {"enum": ["PASS", "FAIL"]},
+    "checks": {
+      "type": "array", "minItems": 8,
+      "items": {"type": "object", "required": ["id", "name", "pass", "value", "threshold"],
+        "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "pass": {"type": "boolean"},
+          "value": {}, "threshold": {}, "note": {"type": "string"}}}
+    },
+    "edl_alignment": {"type": "object", "required": ["matched", "total", "mismatched_idx"],
+      "properties": {"matched": {"type": "integer"}, "total": {"type": "integer"}, "mismatched_idx": {"type": "array", "items": {"type": "integer"}}}},
+    "contact_sheet": {"type": "string"}
+  }
+}

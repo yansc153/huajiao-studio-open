@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mg_manifest.v8",
+  "type": "object",
+  "required": ["schema", "items"],
+  "properties": {
+    "schema": {"const": "mg_manifest.v8"},
+    "items": {
+      "type": "array",
+      "items": {"type": "object", "required": ["edl_idx", "template_id", "path", "duration_s", "settle_s", "muted"],
+        "properties": {"edl_idx": {"type": "integer"}, "template_id": {"type": "string"}, "path": {"type": "string"},
+          "duration_s": {"type": "number"}, "settle_s": {"type": "number"}, "muted": {"const": true}}}
+    }
+  }
+}

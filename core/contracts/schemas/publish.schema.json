@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "publish.v8",
+  "type": "object",
+  "required": ["schema", "platforms", "prose_check", "maitian"],
+  "properties": {
+    "schema": {"const": "publish.v8"},
+    "platforms": {
+      "type": "object",
+      "required": ["xhs", "douyin", "channels", "bilibili"],
+      "properties": {
+        "xhs":      {"type": "object", "required": ["title", "body", "first_comment", "tags", "video", "cover"]},
+        "douyin":   {"type": "object", "required": ["title", "body", "first_comment", "video", "cover"]},
+        "channels": {"type": "object", "required": ["title", "body", "first_comment", "video", "cover", "location"],
+                     "properties": {"location": {"const": "不显示位置"}}},
+        "bilibili": {"type": "object", "required": ["title", "body", "tags", "video", "cover_4x3", "cover_16x9"]}
+      }
+    },
+    "prose_check": {"type": "object", "required": ["warnings"], "properties": {"warnings": {"type": "integer"}}},
+    "maitian": {"type": "object", "required": ["status"],
+      "properties": {"status": {"enum": ["pending_confirm", "skipped_dry_run"]}, "target_dir": {"type": "string"}, "validate_ok": {"type": "boolean"}}}
+  }
+}

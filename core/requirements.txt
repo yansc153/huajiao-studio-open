@@ -1,0 +1,13 @@
+# Core Python dependencies (Python >= 3.11; tested on 3.14)
+jsonschema>=4.20
+PyYAML>=6.0
+requests>=2.31
+Pillow>=10.0
+numpy>=1.26
+opencv-python>=4.9
+scipy>=1.11
+jieba>=0.42
+playwright>=1.45
+
+# Optional local transcription on Apple Silicon:
+# mlx-whisper
